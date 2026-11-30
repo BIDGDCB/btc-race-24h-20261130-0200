@@ -198,6 +198,9 @@ function decide(batch: Batch): Order[] {
 
   for (const sym of hello.symbols) {
     const symbol = sym.symbol;
+    // This bot is built for CBBTC only; ignore any other symbol the
+    // hello might list so a stray bar can never open a position in it.
+    if (symbol !== SYMBOL) continue;
     if (!fresh.has(symbol)) continue;
     const ret = trailingReturnBps(symbol);
     if (ret === null) continue;
